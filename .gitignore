@@ -1,0 +1,9 @@
+# Node.js dependencies
+node_modules/
+
+
+# dotenv environment files
+.env
+
+
+package-lock.json
