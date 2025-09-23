@@ -157,7 +157,7 @@ const statusUpdate = async (req, res) => {
       return res.status(404).json({ msg: "ID not found" });
     }
 
-    if (!status || Status.includes(status)) {
+    if (!status || !Object.values(Status).includes(status)) {
       return res.status(400).json({ msg: "Invalid status value" });
     }
 
@@ -191,6 +191,7 @@ const statusUpdate = async (req, res) => {
       assigment,
     });
   } catch (error) {
+    console.log(error);
     return res.status(500).json({ msg: "Internal server error" });
   }
 };

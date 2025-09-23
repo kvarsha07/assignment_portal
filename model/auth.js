@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-const Status = require("../enum/status.enum");
+const Roles = require("../enum/role.enum");
 
 const userSchemas = new mongoose.Schema({
   name: { type: String, require: true },
@@ -13,6 +13,6 @@ const userSchemas = new mongoose.Schema({
     trim: true,
   },
   password: { type: String },
-  role: { type: String, enum: Object.values(Status) },
+  role: { type: String, enum: Object.values(Roles) },
 });
 module.exports = mongoose.model("User", userSchemas);

@@ -1,6 +1,7 @@
 const User = require("../model/auth");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
+
 const Roles = require("../enum/role.enum");
 require("dotenv").config();
 
@@ -31,11 +32,12 @@ const registerByStudent = async (req, res) => {
       msg: " Register successfully",
       user: {
         name: user.name,
-        email: user.name,
+        email: user.email,
         role: user.role,
       },
     });
   } catch (error) {
+    console.log(error);
     return res.status(500).json({ msg: "Internal server error" }, error);
   }
 };
@@ -60,18 +62,19 @@ const registerByTeacher = async (req, res) => {
       name,
       email,
       password: hashedPassword,
-      role: String(role).toLowerCase(),
+      role: role,
     });
 
     return res.status(201).json({
       msg: " Register successfully",
       user: {
         name: user.name,
-        email: user.name,
+        email: user.email,
         role: user.role,
       },
     });
   } catch (error) {
+    console.log(error);
     return res.status(500).json({ msg: "Internal server error" }, error);
   }
 };

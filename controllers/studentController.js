@@ -12,18 +12,27 @@ const getPublishedAssignments = async (req, res) => {
 
     const filter = { status: Status.PUBLISHED };
 
-    const [assigment, total] = await Promise.all([
-      Assignment.find(filter).sort({ createAt: -1 }).skip(skip).limit(limit),
+    console.log("getPublishedAssignments called", { page, limit, filter });
+
+    const [assignments, total] = await Promise.all([
+      Assignment.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
       Assignment.countDocuments(filter),
     ]);
 
+    const totalPages = Math.ceil(total / limit);
+
     return res.status(200).json({
-      msg: "Published assignments fetched",
-      assigment,
+      page,
+      limit,
       total,
+      totalPages,
+      assignments,
     });
   } catch (error) {
-    return res.status(500).json({ msg: "Internal server error" });
+    console.log(error);
+    return res
+      .status(500)
+      .json({ msg: "Internal server error", error: error.message });
   }
 };
 
@@ -34,7 +43,7 @@ const getPublishedAssignmentsId = async (req, res) => {
       return res.status(400).json({ msg: "Invalid assignment ID" });
     }
 
-    const assigments = await Assignmemt.findOne({
+    const assigments = await Assignment.findOne({
       _id: id,
       status: Status.PUBLISHED,
     });
